@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="300" viewBox="0 0 730 300">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
+    .title { font-size: 22px; font-weight: 700; fill: #0b4f8a; }
+    .box { font-size: 14px; }
+  </style>
+  <text class="title" x="30" y="36">Public demo flow</text><rect x="30" y="80" width="150" height="54" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="105.0" y="112.0" text-anchor="middle">Browser</text><rect x="230" y="80" width="200" height="54" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="330.0" y="103.0" text-anchor="middle">Amplify Hosting</text><text class="box" x="330.0" y="121.0" text-anchor="middle">static pages</text><rect x="480" y="80" width="210" height="54" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="585.0" y="112.0" text-anchor="middle">Lambda Function URL</text><rect x="230" y="200" width="220" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="340.0" y="222.0" text-anchor="middle">Lambda container</text><text class="box" x="340.0" y="240.0" text-anchor="middle">in-memory clustered index</text><text class="box" x="340.0" y="258.0" text-anchor="middle">BM25 + vectors + RRF</text><rect x="500" y="200" width="200" height="70" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="600.0" y="231.0" text-anchor="middle">Gemini free tier</text><text class="box" x="600.0" y="249.0" text-anchor="middle">cited answers</text><line x1="180" y1="107" x2="230" y2="107" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="430" y1="107" x2="480" y2="107" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="585,134 585,168 340,168 340,200" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="450" y1="235" x2="500" y2="235" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>

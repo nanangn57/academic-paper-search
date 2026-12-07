@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="380" viewBox="0 0 730 380">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
+    .title { font-size: 22px; font-weight: 700; fill: #0b4f8a; }
+    .box { font-size: 14px; }
+  </style>
+  <text class="title" x="30" y="36">LSH banding: AND inside a band, OR across bands</text><rect x="230" y="60" width="260" height="52" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="360.0" y="91.0" text-anchor="middle">128 MinHash values</text><rect x="30" y="170" width="150" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="105.0" y="195.0" text-anchor="middle">Band 1: 8 rows</text><text class="box" x="105.0" y="213.0" text-anchor="middle">all 8 must match</text><rect x="200" y="170" width="150" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="275.0" y="195.0" text-anchor="middle">Band 2: 8 rows</text><text class="box" x="275.0" y="213.0" text-anchor="middle">all 8 must match</text><rect x="370" y="170" width="150" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="445.0" y="195.0" text-anchor="middle">Band 3: 8 rows</text><text class="box" x="445.0" y="213.0" text-anchor="middle">all 8 must match</text><rect x="540" y="170" width="160" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="620.0" y="195.0" text-anchor="middle">Band 16: 8 rows</text><text class="box" x="620.0" y="213.0" text-anchor="middle">all 8 must match</text><rect x="210" y="290" width="300" height="62" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="360.0" y="317.0" text-anchor="middle">Candidate if any band matches</text><text class="box" x="360.0" y="335.0" text-anchor="middle">P = 1 − (1 − s^8)^16</text><polyline points="300,112 300,140 105,140 105,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="340,112 340,140 275,140 275,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="400,112 400,140 445,140 445,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="440,112 440,140 620,140 620,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="105,228 105,258 280,258 280,290" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="275" y1="228" x2="320" y2="290" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="445" y1="228" x2="400" y2="290" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="620,228 620,258 440,258 440,290" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>
