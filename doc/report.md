@@ -527,11 +527,11 @@ For each category:
 3. Score each k with cosine silhouette.
 4. Keep the k with the highest silhouette.
 
-A classic elbow plot uses within-cluster inertia. This project uses the same idea with a cosine silhouette curve: try each k, plot the score, and keep the turning point. For silhouette, that turning point is the maximum. Figure 11 shows the curve for `cs.LG`. The other seven categories use the same sample, the same k range, and the same maximum rule.
+This is **not** a classic elbow plot. An elbow plot tracks within-cluster sum of squares (WCSS / inertia), which falls as k grows, and asks the reader to pick a bend. Silhouette already has a clear rule: take the maximum. Cosine silhouette also matches the L2-normalized MiniLM geometry used for search and clustering, whereas WCSS is Euclidean squared error to centroids. The project therefore selects k by silhouette maximum on the browsing range \(k \in [5, 30]\). Every chosen category uses the same sample size, k range, and maximum rule. Figures 11 and 12 show the result for `cs.DS`, which has an interior silhouette peak at k = 9.
 
-![Choosing k for cs.LG](figures/k-selection-cslg.png)
+![Choosing k for cs.DS](figures/k-selection-csds.png)
 
-Figure 11. k-selection curve for `cs.LG` on an 8,000-paper sample. Cosine silhouette peaks at k = 5 and then falls as k grows. The same procedure is applied independently to every chosen category.
+Figure 11. Cosine silhouette by k for `cs.DS` on an 8,000-paper sample. The score peaks at k = 9, then declines. Production k is this maximum.
 
 | Category | Papers | Chosen k | Best silhouette |
 |---|---:|---:|---:|
@@ -546,9 +546,15 @@ Figure 11. k-selection curve for `cs.LG` on an 8,000-paper sample. Cosine silhou
 
 **Why silhouette on a sample.** Silhouette compares each point with its own cluster and with the nearest other cluster. Computing it for every k on 164,665 papers would dominate the job. An 8,000-paper sample is large enough to estimate which k separates the category, and small enough to try 26 values of k. Cosine silhouette matches the MiniLM geometry.
 
-**Why start at k = 5.** A category with tens of thousands of papers needs several named groups for browsing. k = 2 or 3 would only repeat a coarse split that the arXiv category already provides. The upper bound 30 keeps the search finite.
+**Why start at k = 5.** A category with tens of thousands of papers needs several named groups for browsing. k = 2 or 3 would only repeat a coarse split that the arXiv category already provides. The upper bound 30 keeps the search finite. Large CS categories often peak at that floor (k = 5) because overlapping MiniLM neighbourhoods make coarser partitions score better within the searched range.
 
 Observed pattern: the large CS categories peak at k = 5. `cs.CR` and `cs.DS` peak at higher k, which is consistent with more distinct method families in security and algorithms.
+
+**WCSS check on `cs.DS`.** As a sanity check against the lecture elbow view, the same Bisecting K-Means protocol was rerun on an 8,000-paper `cs.DS` sample for \(k = 2\ldots 30\), recording Euclidean inertia (WCSS). The curve falls smoothly. A chord-knee estimate lands near **k ≈ 10**, next to the silhouette choice **k = 9**. The two rules therefore agree on this category even though the production job used silhouette only.
+
+![Elbow for cs.DS: WCSS by k](figures/k-selection-csds-wcss.png)
+
+Figure 12. WCSS elbow for `cs.DS` on an 8,000-paper sample. The chord-knee is near k = 10; the green ring marks the silhouette maximum k = 9 used in the report.
 
 #### Assignment with Bisecting K-Means
 
@@ -588,7 +594,7 @@ For each category sample:
 
 **Trends.** Count papers per subtopic per year, using the v1 year. The Subtopics page plots those counts so a reader can see growing areas.
 
-**Silhouette interpretation.** Scores around 0.04–0.07 are low. MiniLM abstracts form overlapping research areas, so Bisecting K-Means produces coarse partitions. The partitions remain useful for browsing when the name, keywords, and representative papers are shown together. Keywords make each name checkable.
+**Silhouette interpretation.** Scores around 0.04–0.07 are low. MiniLM abstracts form overlapping research areas, so Bisecting K-Means produces coarse partitions and silhouette often favours smaller k. With the browsing floor at 5, that shows up as left-edge maxima for the largest CS categories. The partitions remain useful for browsing when the name, keywords, and representative papers are shown together. Keywords make each name checkable.
 
 **Real-world fit.** Digital libraries use topic maps and trend views so readers can browse a field and see growing areas.
 
@@ -655,7 +661,7 @@ Default search years are **1991–2026**, the year range used by the clustered w
 | Vector index | int8 HNSW, cosine | Interactive kNN at this scale; smaller memory than float32 |
 | Fusion | RRF with k = 60 | No shared score scale required |
 | Cluster algorithm | Bisecting K-Means per category | Hierarchy matches browsing; Spark MLlib; interpretable names |
-| k selection | Cosine silhouette on 8,000 papers | Repeatable, and cheap enough to try many k |
+| k selection | Cosine silhouette max on \(k \in [5, 30]\), 8,000-paper sample | Matches MiniLM cosine geometry; repeatable; browsing floor avoids trivial 2–3 way splits. WCSS knee on `cs.DS` lands near the same k |
 | Cluster fit | Sample fit, full assignment | Keeps the job feasible and still labels every paper |
 | Keywords | Class-based TF-IDF on titles | Names stay checkable; category-internal contrast |
 | 2D map | PCA 40 + UMAP on 3,000 papers/category | Visualization of high-dimensional points without projecting the whole corpus |
@@ -763,7 +769,7 @@ The local Elasticsearch index still holds the full cleaned set. The website sear
 - LSH can group boilerplate abstracts as well as rewritten copies of the same work.
 - The bucket cap drops oversized boilerplate buckets, so some identical withdrawn-paper abstracts are left out of the candidate set.
 - MinHash and LSH are approximate. Planted-copy recall was 96 / 100 at the candidate stage.
-- Subtopic silhouettes are low. Names should be read with the keywords and representative papers.
+- Subtopic silhouettes are low. Large CS categories peak at the k = 5 search floor; names should be read with the keywords and representative papers.
 - Clustering fits centres on a sample, then assigns every paper.
 - The UMAP map is a sample, not a projection of every clustered paper.
 - Gemini answers depend on the free-tier key and on the retrieved papers.
