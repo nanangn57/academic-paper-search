@@ -8,6 +8,8 @@ data/
 outputs/
 *.parquet
 doc/
+!doc/figures/
+!doc/figures/**
 
 # Python
 __pycache__/
