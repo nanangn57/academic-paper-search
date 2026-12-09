@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="750" height="520" viewBox="0 0 750 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c026d3"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
   </defs>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
@@ -13,5 +14,67 @@
     .small { font-size: 12px; }
     .axis { font-size: 13px; }
   </style>
-  <text class="title" x="30" y="36">Spark processing flow</text><rect x="30" y="70" width="200" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="130.0" y="95.0" text-anchor="middle">Read Parquet snapshot</text><text class="box" x="130.0" y="113.0" text-anchor="middle">Spark DataFrame</text><rect x="270" y="70" width="200" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="370.0" y="95.0" text-anchor="middle">Profile</text><text class="box" x="370.0" y="113.0" text-anchor="middle">counts, schema, years</text><rect x="510" y="70" width="210" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="615.0" y="95.0" text-anchor="middle">Clean columns</text><text class="box" x="615.0" y="113.0" text-anchor="middle">year, category, text</text><rect x="30" y="190" width="200" height="64" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="130.0" y="218.0" text-anchor="middle">Filter incomplete rows</text><text class="box" x="130.0" y="236.0" text-anchor="middle">window dedup by id</text><rect x="270" y="190" width="200" height="64" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="370.0" y="218.0" text-anchor="middle">Write papers_clean</text><text class="box" x="370.0" y="236.0" text-anchor="middle">Parquet</text><rect x="510" y="190" width="210" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="615.0" y="218.0" text-anchor="middle">mapPartitions</text><text class="box" x="615.0" y="236.0" text-anchor="middle">shingles + MinHash 128</text><rect x="30" y="310" width="200" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="130.0" y="338.0" text-anchor="middle">Explode 16 bands</text><text class="box" x="130.0" y="356.0" text-anchor="middle">groupBy bucket</text><rect x="270" y="310" width="200" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="370.0" y="338.0" text-anchor="middle">Join pairs in bucket</text><text class="box" x="370.0" y="356.0" text-anchor="middle">exact Jaccard ≥ 0.8</text><rect x="510" y="310" width="210" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="615.0" y="338.0" text-anchor="middle">GraphFrames</text><text class="box" x="615.0" y="356.0" text-anchor="middle">duplicate groups</text><rect x="150" y="430" width="220" height="64" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="260.0" y="458.0" text-anchor="middle">Join clean papers</text><text class="box" x="260.0" y="476.0" text-anchor="middle">and embeddings</text><rect x="410" y="430" width="240" height="64" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="530.0" y="458.0" text-anchor="middle">MLlib Bisecting K-Means</text><text class="box" x="530.0" y="476.0" text-anchor="middle">fit sample, assign all</text><line x1="230" y1="99" x2="270" y2="99" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="470" y1="99" x2="510" y2="99" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="615,128 615,160 130,160 130,190" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="230" y1="222" x2="270" y2="222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="470" y1="222" x2="510" y2="222" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="615,254 615,282 130,282 130,310" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="230" y1="342" x2="270" y2="342" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="470" y1="342" x2="510" y2="342" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="270,222 16,222 16,462 150,462" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="370" y1="462" x2="410" y2="462" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<text class="title" x="30" y="38" text-anchor="start">Spark operators in each batch job</text>
+  <text class="small" x="30" y="84" text-anchor="start" style="fill:#0b4f8a" font-weight="700">PREPARE · jobs 00–01</text>
+  <rect x="30" y="96" width="152" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="106.0" y="118" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">read.parquet</text>
+  <text class="small" x="106.0" y="137" text-anchor="middle">11 snapshot files</text>
+  <rect x="202" y="96" width="152" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="278.0" y="118" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Profile</text>
+  <text class="small" x="278.0" y="137" text-anchor="middle">groupBy counts</text>
+  <line x1="182" y1="124.0" x2="198" y2="124.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="374" y="96" width="152" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="118" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Clean</text>
+  <text class="small" x="450.0" y="137" text-anchor="middle">withColumn, filter</text>
+  <line x1="354" y1="124.0" x2="370" y2="124.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="546" y="96" width="152" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="622.0" y="118" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Dedup by id</text>
+  <text class="small" x="622.0" y="137" text-anchor="middle">window row_number</text>
+  <line x1="526" y1="124.0" x2="542" y2="124.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="718" y="96" width="152" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="794.0" y="118" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">write.parquet</text>
+  <text class="small" x="794.0" y="137" text-anchor="middle">papers_clean</text>
+  <line x1="698" y1="124.0" x2="714" y2="124.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="small" x="30" y="214" text-anchor="start" style="fill:#0f766e" font-weight="700">NEAR-DUPLICATES · jobs 02–03</text>
+  <rect x="30" y="226" width="152" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="106.0" y="248" text-anchor="middle" style="fill:#0f766e" font-weight="700">mapPartitions</text>
+  <text class="small" x="106.0" y="267" text-anchor="middle">shingles + MinHash</text>
+  <rect x="202" y="226" width="152" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="278.0" y="248" text-anchor="middle" style="fill:#0f766e" font-weight="700">explode</text>
+  <text class="small" x="278.0" y="267" text-anchor="middle">16 band rows / paper</text>
+  <line x1="182" y1="254.0" x2="198" y2="254.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="374" y="226" width="152" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="248" text-anchor="middle" style="fill:#0f766e" font-weight="700">groupBy bucket</text>
+  <text class="small" x="450.0" y="267" text-anchor="middle">shuffle · cap 40</text>
+  <line x1="354" y1="254.0" x2="370" y2="254.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="546" y="226" width="152" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="622.0" y="248" text-anchor="middle" style="fill:#0f766e" font-weight="700">join + Jaccard</text>
+  <text class="small" x="622.0" y="267" text-anchor="middle">keep J ≥ 0.8</text>
+  <line x1="526" y1="254.0" x2="542" y2="254.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="718" y="226" width="152" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="794.0" y="248" text-anchor="middle" style="fill:#0f766e" font-weight="700">GraphFrames</text>
+  <text class="small" x="794.0" y="267" text-anchor="middle">connected components</text>
+  <line x1="698" y1="254.0" x2="714" y2="254.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="small" x="30" y="344" text-anchor="start" style="fill:#c2410c" font-weight="700">SUBTOPICS · job 05 (also reads embeddings.parquet from the MiniLM job)</text>
+  <rect x="30" y="356" width="152" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="106.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">join</text>
+  <text class="small" x="106.0" y="397" text-anchor="middle">papers + embeddings</text>
+  <rect x="202" y="356" width="152" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="278.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">sample</text>
+  <text class="small" x="278.0" y="397" text-anchor="middle">≤ 20,000 per category</text>
+  <line x1="182" y1="384.0" x2="198" y2="384.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="374" y="356" width="152" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">MLlib fit</text>
+  <text class="small" x="450.0" y="397" text-anchor="middle">Bisecting K-Means</text>
+  <line x1="354" y1="384.0" x2="370" y2="384.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="546" y="356" width="152" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="622.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">transform</text>
+  <text class="small" x="622.0" y="397" text-anchor="middle">assign every paper</text>
+  <line x1="526" y1="384.0" x2="542" y2="384.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="718" y="356" width="152" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="794.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">write.parquet</text>
+  <text class="small" x="794.0" y="397" text-anchor="middle">subtopics</text>
+  <line x1="698" y1="384.0" x2="714" y2="384.0" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="794,152 794,180 14,180 14,384 26,384" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="14" y1="254" x2="26" y2="254" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
 </svg>

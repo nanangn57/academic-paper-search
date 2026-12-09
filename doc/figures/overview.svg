@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="520" viewBox="0 0 700 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c026d3"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
   </defs>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
@@ -13,5 +14,54 @@
     .small { font-size: 12px; }
     .axis { font-size: 13px; }
   </style>
-  <text class="title" x="30" y="36">Overview flow</text><rect x="30" y="70" width="180" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="120.0" y="95.0" text-anchor="middle">arXiv metadata</text><text class="box" x="120.0" y="113.0" text-anchor="middle">3,224,635 rows</text><rect x="250" y="70" width="180" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="340.0" y="95.0" text-anchor="middle">Spark profile</text><text class="box" x="340.0" y="113.0" text-anchor="middle">and clean</text><rect x="470" y="70" width="200" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="570.0" y="95.0" text-anchor="middle">Clean Parquet</text><text class="box" x="570.0" y="113.0" text-anchor="middle">3,224,542 papers</text><rect x="30" y="190" width="200" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="130.0" y="212.0" text-anchor="middle">Near-duplicates</text><text class="box" x="130.0" y="230.0" text-anchor="middle">shingles, MinHash,</text><text class="box" x="130.0" y="248.0" text-anchor="middle">LSH, Jaccard ≥ 0.8</text><rect x="250" y="190" width="200" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="350.0" y="212.0" text-anchor="middle">MiniLM embeddings</text><text class="box" x="350.0" y="230.0" text-anchor="middle">title + abstract</text><text class="box" x="350.0" y="248.0" text-anchor="middle">384-d vectors</text><rect x="470" y="190" width="200" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="570.0" y="212.0" text-anchor="middle">Subtopics</text><text class="box" x="570.0" y="230.0" text-anchor="middle">Bisecting K-Means,</text><text class="box" x="570.0" y="248.0" text-anchor="middle">keywords, UMAP</text><rect x="160" y="320" width="360" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="340.0" y="354.0" text-anchor="middle">Search index: BM25 + HNSW + filters</text><rect x="70" y="430" width="170" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="155.0" y="464.0" text-anchor="middle">Search</text><rect x="260" y="430" width="170" height="58" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="345.0" y="464.0" text-anchor="middle">Subtopics</text><rect x="450" y="430" width="170" height="58" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="535.0" y="464.0" text-anchor="middle">Ask with citations</text><line x1="210" y1="99" x2="250" y2="99" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="430" y1="99" x2="470" y2="99" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="570,128 570,160 130,160 130,190" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="570,128 570,160 350,160 350,190" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="570,128 570,160 570,190" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="350" y1="260" x2="470" y2="225" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="130,260 130,290 250,290 250,320" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="350" y1="260" x2="350" y2="320" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="570,260 570,290 430,290 430,320" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="250,378 250,404 155,404 155,430" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="345" y1="378" x2="345" y2="430" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="430,378 430,404 535,404 535,430" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<text class="title" x="30" y="38" text-anchor="start">Overview: one batch pipeline, three course techniques, one website</text>
+  <rect x="60" y="62" width="330" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="225.0" y="84" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">arXiv metadata snapshot</text>
+  <text class="small" x="225.0" y="103" text-anchor="middle">3,224,635 rows, 11 Parquet files</text>
+  <rect x="510" y="62" width="330" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="675.0" y="84" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Spark profile + clean</text>
+  <text class="small" x="675.0" y="103" text-anchor="middle">3,224,542 papers</text>
+  <line x1="390" y1="90" x2="506" y2="90" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="675" y1="146" x2="740" y2="146" stroke="#475569" stroke-width="1.8"/>
+  <polyline points="675,118 675,146 160,146 160,200" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="450" y1="146" x2="450" y2="200" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="740" y1="146" x2="740" y2="200" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="75" y="160" width="170" height="20" rx="10" fill="#ffffff"/>
+  <text class="small" x="160" y="175" text-anchor="middle" style="fill:#475569" font-weight="700">Finding similar items</text>
+  <rect x="365" y="160" width="170" height="20" rx="10" fill="#ffffff"/>
+  <text class="small" x="450" y="175" text-anchor="middle" style="fill:#475569" font-weight="700">Search engine</text>
+  <rect x="655" y="160" width="170" height="20" rx="10" fill="#ffffff"/>
+  <text class="small" x="740" y="175" text-anchor="middle" style="fill:#475569" font-weight="700">Clustering</text>
+  <rect x="30" y="204" width="260" height="104" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="160.0" y="226" text-anchor="middle" style="fill:#0f766e" font-weight="700">Near-duplicates</text>
+  <text class="small" x="160.0" y="245" text-anchor="middle">Shingles → MinHash 128</text>
+  <text class="small" x="160.0" y="262" text-anchor="middle">LSH 16×8 → Jaccard ≥ 0.8</text>
+  <rect x="108.0" y="282" width="104" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="small" x="160.0" y="295" text-anchor="middle" style="fill:#475569">6,309 pairs</text>
+  <rect x="320" y="204" width="260" height="104" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="226" text-anchor="middle" style="fill:#0f766e" font-weight="700">Embeddings + search</text>
+  <text class="small" x="450.0" y="245" text-anchor="middle">MiniLM 384-d vectors</text>
+  <text class="small" x="450.0" y="262" text-anchor="middle">BM25 + HNSW kNN, fused by RRF</text>
+  <rect x="374.0" y="282" width="152" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="small" x="450.0" y="295" text-anchor="middle" style="fill:#475569">3,224,542 vectors</text>
+  <rect x="610" y="204" width="260" height="104" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="740.0" y="226" text-anchor="middle" style="fill:#0f766e" font-weight="700">Subtopics</text>
+  <text class="small" x="740.0" y="245" text-anchor="middle">Bisecting K-Means, 8 categories</text>
+  <text class="small" x="740.0" y="262" text-anchor="middle">c-TF-IDF names, UMAP</text>
+  <rect x="684.0" y="282" width="112" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="small" x="740.0" y="295" text-anchor="middle" style="fill:#475569">48 subtopics</text>
+  <line x1="580" y1="256" x2="606" y2="256" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="160" y1="308" x2="160" y2="352" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="30" y="356" width="260" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="160.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">Duplicate list</text>
+  <text class="small" x="160.0" y="397" text-anchor="middle">on every paper page</text>
+  <line x1="450" y1="308" x2="450" y2="352" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="320" y="356" width="260" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">Search + Ask</text>
+  <text class="small" x="450.0" y="397" text-anchor="middle">hybrid ranking, cited answers</text>
+  <line x1="740" y1="308" x2="740" y2="352" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="610" y="356" width="260" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="740.0" y="378" text-anchor="middle" style="fill:#c2410c" font-weight="700">Subtopic explorer</text>
+  <text class="small" x="740.0" y="397" text-anchor="middle">map, keywords, yearly trends</text>
+  <text class="small" x="450" y="440" text-anchor="middle" style="fill:#475569">Website features cover the 560,865 papers in the eight clustered categories.</text>
 </svg>

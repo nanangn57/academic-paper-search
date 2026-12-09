@@ -1,15 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="566" viewBox="0 0 900 566">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c026d3"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
   </defs>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
     .title { font-size: 22px; font-weight: 700; fill: #0b4f8a; }
     .box { font-size: 14px; }
+    .small { font-size: 12px; }
+    .axis { font-size: 13px; }
   </style>
-  <text class="title" x="30" y="36">Interactive query path</text><rect x="30" y="70" width="130" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="95.0" y="100.0" text-anchor="middle">User</text><rect x="200" y="70" width="150" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="275.0" y="100.0" text-anchor="middle">Streamlit</text><rect x="390" y="70" width="150" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="465.0" y="100.0" text-anchor="middle">FastAPI</text><rect x="40" y="170" width="180" height="56" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="130.0" y="194.0" text-anchor="middle">MiniLM query</text><text class="box" x="130.0" y="212.0" text-anchor="middle">encoder</text><rect x="40" y="250" width="180" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="130.0" y="280.0" text-anchor="middle">HNSW kNN</text><rect x="320" y="170" width="180" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="410.0" y="203.0" text-anchor="middle">BM25 ranking</text><rect x="250" y="350" width="200" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="350.0" y="374.0" text-anchor="middle">RRF fusion</text><text class="box" x="350.0" y="392.0" text-anchor="middle">k = 60</text><rect x="40" y="350" width="170" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="125.0" y="383.0" text-anchor="middle">Ranked papers</text><rect x="500" y="350" width="180" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="590.0" y="374.0" text-anchor="middle">Gemini Ask</text><text class="box" x="590.0" y="392.0" text-anchor="middle">cited answer</text><line x1="160" y1="95" x2="200" y2="95" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="350" y1="95" x2="390" y2="95" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="465,120 465,145 130,145 130,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="465,120 465,145 410,145 410,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="130" y1="226" x2="130" y2="250" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="130,300 130,325 300,325 300,350" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="410,226 410,325 400,325 400,350" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="250" y1="378" x2="210" y2="378" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="450" y1="378" x2="500" y2="378" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<text class="title" x="30" y="38" text-anchor="start">Cloud demo request flow (public site only)</text>
+  <rect x="30" y="62" width="250" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="155.0" y="84" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Browser</text>
+  <text class="small" x="155.0" y="103" text-anchor="middle">pages from Amplify Hosting</text>
+  <rect x="330" y="62" width="540" height="56" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="600.0" y="84" text-anchor="middle" style="fill:#c2410c" font-weight="700">Lambda Function URL · container, 3008 MB</text>
+  <text class="small" x="600.0" y="103" text-anchor="middle">loads the exported files into memory on cold start (about 1 min)</text>
+  <line x1="280" y1="90" x2="326" y2="90" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="box" x="130" y="146" text-anchor="middle" style="fill:#475569" font-weight="700">Website page</text>
+  <text class="box" x="440" y="146" text-anchor="middle" style="fill:#475569" font-weight="700">Lambda route</text>
+  <text class="box" x="750" y="146" text-anchor="middle" style="fill:#475569" font-weight="700">Reads from memory</text>
+  <rect x="30" y="160" width="200" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="130.0" y="182" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Search</text>
+  <text class="small" x="130.0" y="201" text-anchor="middle">query + filters</text>
+  <rect x="300" y="160" width="280" height="76" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="440.0" y="182" text-anchor="middle" style="fill:#c2410c" font-weight="700">/search</text>
+  <text class="small" x="440.0" y="201" text-anchor="middle">BM25 + MiniLM cosine</text>
+  <text class="small" x="440.0" y="218" text-anchor="middle">RRF k = 60, same filters on both</text>
+  <rect x="650" y="160" width="220" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="760.0" y="182" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Export files</text>
+  <text class="small" x="760.0" y="201" text-anchor="middle">bm25.npz postings</text>
+  <text class="small" x="760.0" y="218" text-anchor="middle">embeddings.f16.npy, MiniLM ONNX</text>
+  <line x1="230" y1="192" x2="296" y2="192" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="206" x2="234" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="580" y1="192" x2="646" y2="192" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="650" y1="206" x2="584" y2="206" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="30" y="252" width="200" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="130.0" y="274" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Paper detail</text>
+  <text class="small" x="130.0" y="293" text-anchor="middle">one paper</text>
+  <rect x="300" y="252" width="280" height="76" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="440.0" y="274" text-anchor="middle" style="fill:#c2410c" font-weight="700">/paper</text>
+  <text class="small" x="440.0" y="293" text-anchor="middle">record, duplicate list,</text>
+  <text class="small" x="440.0" y="310" text-anchor="middle">related: cosine in same subtopic</text>
+  <rect x="650" y="252" width="220" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="760.0" y="274" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Export files</text>
+  <text class="small" x="760.0" y="293" text-anchor="middle">papers.sqlite</text>
+  <text class="small" x="760.0" y="310" text-anchor="middle">duplicates.json, vectors</text>
+  <line x1="230" y1="284" x2="296" y2="284" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="298" x2="234" y2="298" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="580" y1="284" x2="646" y2="284" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="650" y1="298" x2="584" y2="298" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="30" y="344" width="200" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="130.0" y="366" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Subtopics</text>
+  <text class="small" x="130.0" y="385" text-anchor="middle">one category</text>
+  <rect x="300" y="344" width="280" height="76" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="440.0" y="366" text-anchor="middle" style="fill:#c2410c" font-weight="700">/subtopics/{category}</text>
+  <text class="small" x="440.0" y="385" text-anchor="middle">names, keywords, trends, map</text>
+  <rect x="650" y="344" width="220" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="760.0" y="366" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Export files</text>
+  <text class="small" x="760.0" y="385" text-anchor="middle">subtopics.json</text>
+  <text class="small" x="760.0" y="402" text-anchor="middle">(meta + UMAP sample)</text>
+  <line x1="230" y1="376" x2="296" y2="376" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="390" x2="234" y2="390" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="580" y1="376" x2="646" y2="376" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="650" y1="390" x2="584" y2="390" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="30" y="436" width="200" height="76" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="130.0" y="458" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Ask</text>
+  <text class="small" x="130.0" y="477" text-anchor="middle">a question</text>
+  <rect x="300" y="436" width="280" height="76" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="440.0" y="458" text-anchor="middle" style="fill:#c2410c" font-weight="700">/ask</text>
+  <text class="small" x="440.0" y="477" text-anchor="middle">hybrid search → top 6 papers</text>
+  <text class="small" x="440.0" y="494" text-anchor="middle">no key: return the papers</text>
+  <rect x="650" y="436" width="220" height="76" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="760.0" y="458" text-anchor="middle" style="fill:#c2410c" font-weight="700">Gemini API</text>
+  <text class="small" x="760.0" y="477" text-anchor="middle">answers from those 6</text>
+  <text class="small" x="760.0" y="494" text-anchor="middle">cites arXiv IDs</text>
+  <line x1="230" y1="468" x2="296" y2="468" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="482" x2="234" y2="482" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="580" y1="468" x2="646" y2="468" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="650" y1="482" x2="584" y2="482" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="small" x="450" y="548" text-anchor="middle" style="fill:#475569">All routes cover only the 560,865 clustered papers. The Gemini key stays on Lambda.</text>
 </svg>

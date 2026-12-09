@@ -1,15 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="500" viewBox="0 0 780 500">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c026d3"/></marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/></marker>
   </defs>
   <style>
     text { font-family: Arial, Helvetica, sans-serif; fill: #334155; }
     .title { font-size: 22px; font-weight: 700; fill: #0b4f8a; }
     .box { font-size: 14px; }
+    .small { font-size: 12px; }
+    .axis { font-size: 13px; }
   </style>
-  <text class="title" x="30" y="36">Hybrid search ranking</text><rect x="280" y="60" width="220" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="390.0" y="90.0" text-anchor="middle">User query</text><rect x="60" y="170" width="250" height="70" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="185.0" y="192.0" text-anchor="middle">BM25 ranking</text><text class="box" x="185.0" y="210.0" text-anchor="middle">title^3, abstract, authors</text><text class="box" x="185.0" y="228.0" text-anchor="middle">English analyzer</text><rect x="470" y="170" width="250" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/><text class="box" x="595.0" y="192.0" text-anchor="middle">MiniLM query vector</text><text class="box" x="595.0" y="210.0" text-anchor="middle">HNSW cosine kNN</text><text class="box" x="595.0" y="228.0" text-anchor="middle">int8, m = 16</text><rect x="230" y="300" width="320" height="70" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/><text class="box" x="390.0" y="331.0" text-anchor="middle">Reciprocal Rank Fusion</text><text class="box" x="390.0" y="349.0" text-anchor="middle">score(d) = Σ 1 / (60 + rank_i(d))</text><rect x="230" y="420" width="320" height="52" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/><text class="box" x="390.0" y="451.0" text-anchor="middle">Top fused papers</text><polyline points="340,110 340,140 185,140 185,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="440,110 440,140 595,140 595,170" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="185,240 185,270 310,270 310,300" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><polyline points="595,240 595,270 470,270 470,300" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/><line x1="390" y1="370" x2="390" y2="420" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+<text class="title" x="30" y="38" text-anchor="start">Hybrid search ranking (Elasticsearch, full index)</text>
+  <rect x="330" y="62" width="240" height="50" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="84" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">User query + filters</text>
+  <polyline points="390,112 390,140 210,140 210,166" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="510,112 510,140 690,140 690,166" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="40" y="170" width="340" height="96" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="210.0" y="192" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">BM25 inverted index</text>
+  <text class="small" x="210.0" y="211" text-anchor="middle">title^3, abstract, authors; English stemming</text>
+  <text class="small" x="210.0" y="228" text-anchor="middle">k1 = 1.2, b = 0.75</text>
+  <rect x="70.0" y="240" width="280" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="small" x="210.0" y="253" text-anchor="middle" style="fill:#475569">filters: category, subtopic, year</text>
+  <rect x="520" y="170" width="340" height="96" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+  <text class="box" x="690.0" y="192" text-anchor="middle" style="fill:#0f766e" font-weight="700">MiniLM kNN on int8 HNSW graph</text>
+  <text class="small" x="690.0" y="211" text-anchor="middle">m = 16, ef_construction = 100</text>
+  <text class="small" x="690.0" y="228" text-anchor="middle">num_candidates = max(100, 5 × k)</text>
+  <rect x="590.0" y="240" width="200" height="18" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text class="small" x="690.0" y="253" text-anchor="middle" style="fill:#475569">same filters inside kNN</text>
+  <polyline points="210,266 210,294 400,294 400,318" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <polyline points="690,266 690,294 500,294 500,318" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text class="small" x="220" y="286" text-anchor="start" style="fill:#475569">top max(3× size, 30)</text>
+  <text class="small" x="680" y="286" text-anchor="end" style="fill:#475569">top max(3× size, 30)</text>
+  <rect x="250" y="322" width="400" height="62" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="344" text-anchor="middle" style="fill:#c2410c" font-weight="700">Reciprocal Rank Fusion</text>
+  <text class="small" x="450.0" y="363" text-anchor="middle">score(d) = Σ 1 / (60 + rank_i(d))</text>
+  <line x1="450" y1="384" x2="450" y2="414" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="330" y="418" width="240" height="56" rx="10" fill="#e8f1fb" stroke="#0b4f8a" stroke-width="1.8"/>
+  <text class="box" x="450.0" y="440" text-anchor="middle" style="fill:#0b4f8a" font-weight="700">Top results</text>
+  <text class="small" x="450.0" y="459" text-anchor="middle">size papers in RRF order</text>
 </svg>

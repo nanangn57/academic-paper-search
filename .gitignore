@@ -2,12 +2,14 @@
 .env
 *.pem
 *.ppk
+.github/
+graphify-out/
 
 # Data and generated artifacts
 data/
 outputs/
 *.parquet
-doc/
+doc/*
 !doc/figures/
 !doc/figures/**
 
